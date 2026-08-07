@@ -1,0 +1,28 @@
+{
+  "name": "@zmzai/db",
+  "version": "0.1.0",
+  "private": true,
+  "description": "zmzai cloud 共享 Mongoose 模型与认证原语——muzhi / zmzai-auth / zmzai-relay 复用，schema 单一来源",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./models/user": "./src/models/user.ts",
+    "./models/session": "./src/models/session.ts",
+    "./models/account": "./src/models/account.ts",
+    "./auth/token": "./src/auth/token.ts"
+  },
+  "files": ["src"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "mongoose": "^8.24.0"
+  },
+  "devDependencies": {
+    "mongoose": "8.24.1",
+    "typescript": "5.9.3",
+    "@types/node": "22.20.1"
+  }
+}
