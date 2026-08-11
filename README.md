@@ -1,39 +1,72 @@
 # @zmzai/db
 
-zmzai cloud 共享数据层。muzhi / zmzai-auth / zmzai-relay 三服务共用同一 MongoDB
-（`muzhi_production`），User / Session 的 Mongoose schema 必须一致；此包是 schema
-的唯一来源，消除三处镜像副本（此前各 app 用 `strict: "throw"` 靠纪律同步）。
+`@zmzai/db` 是 ZMZ AI 产品线的共享数据模型包。
 
-## 内容
+多个服务会读取同一套用户、账号和 session 数据。这个包把 Mongoose schema、集合名和 token 工具函数放在一个地方，避免每个 app 各自复制一份模型后出现 drift。
 
-- `models/user.ts` — `users` 集合：`name / email / passwordHash / role / status / emailVerified`
-- `models/session.ts` — `sessions` 集合：`userId / tokenHash / expiresAt / lastSeenAt`（TTL 自动过期）
-- `models/account.ts` — `accounts` 集合：OAuth 身份与 user 绑定（`provider + providerAccountId` 唯一）
-- `auth/token.ts` — 纯函数 `generateToken()` / `hashToken(secret, token)`（sha256）
+## 提供什么
 
-## 在各 app 接入
+| 模块 | 说明 |
+| --- | --- |
+| `src/models/user.ts` | `users` 集合，包含姓名、邮箱、密码 hash、角色、状态和邮箱验证状态 |
+| `src/models/session.ts` | `sessions` 集合，包含 token hash、过期时间、最后访问时间和 TTL |
+| `src/models/account.ts` | `accounts` 集合，绑定 OAuth provider 和用户 |
+| `src/auth/token.ts` | `generateToken()` 和 `hashToken(secret, token)` |
+| `src/index.ts` | 对外导出入口 |
+
+## 使用方式
+
+```json
+{
+  "dependencies": {
+    "@zmzai/db": "github:Ulanxx/zmzai-db#main"
+  }
+}
+```
+
+Next.js app 需要显式转译这个私有 TypeScript 包：
+
+```ts
+const nextConfig = {
+  transpilePackages: ["@zmzai/db"],
+};
+
+export default nextConfig;
+```
+
+业务代码中使用：
+
+```ts
+import {
+  AccountModel,
+  SessionModel,
+  UserModel,
+  generateToken,
+  hashToken,
+} from "@zmzai/db";
+```
+
+## 当前约定
+
+- `User.status` 使用 `active | disabled`；
+- `Session.tokenHash` 使用 `hashToken(AUTH_SECRET, token)` 生成；
+- `Account.provider + providerAccountId` 唯一；
+- 连接 MongoDB 由各服务自己负责，本包只提供模型和纯函数。
+
+## 本地检查
 
 ```bash
-# package.json
-"@zmzai/db": "github:Ulanxx/zmzai-db#main"
+pnpm install
+pnpm typecheck
+pnpm build
 ```
 
-```ts
-// next.config.ts —— Next 需显式 transpile 私有 TS 包
-const nextConfig = { transpilePackages: ["@zmzai/db"], /* ... */ };
-```
+## 已接入服务
 
-```ts
-import { UserModel, SessionModel, AccountModel, hashToken, generateToken } from "@zmzai/db";
-```
+- [`muzhi`](https://github.com/Ulanxx/muzhi)
+- [`zmzai-auth`](https://github.com/Ulanxx/zmzai-auth)
+- [`zmzai-cloud`](https://github.com/Ulanxx/zmzai-cloud)
+- [`zmzai-relay`](https://github.com/Ulanxx/zmzai-relay)
+- [`zmzai-agent`](https://github.com/Ulanxx/zmzai-agent)
 
-## schema drift 修复说明
-
-`UserStatus` 此前 muzhi 用 `["active","disabled"]`（canonical，写入方），
-zmzai-auth / zmzai-relay 镜像误用 `["active","suspended"]`。本包统一为
-`["active","disabled"]`。由于 auth/relay 只读不写 status，理论上无 `suspended`
-脏数据；接入前可执行 `db.users.distinct("status")` 确认，若存在则：
-
-```js
-db.users.updateMany({ status: "suspended" }, { $set: { status: "disabled" } })
-```
+Apache-2.0 · 牧之
