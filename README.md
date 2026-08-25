@@ -19,7 +19,7 @@
 ```json
 {
   "dependencies": {
-    "@zmzai/db": "github:Ulanxx/zmzai-db#main"
+    "@zmzai/db": "github:zmzai-cloud/zmzai-db#main"
   }
 }
 ```
