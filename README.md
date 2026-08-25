@@ -63,10 +63,10 @@ pnpm build
 
 ## 已接入服务
 
-- [`muzhi`](https://github.com/Ulanxx/muzhi)
-- [`zmzai-auth`](https://github.com/Ulanxx/zmzai-auth)
-- [`zmzai-cloud`](https://github.com/Ulanxx/zmzai-cloud)
-- [`zmzai-relay`](https://github.com/Ulanxx/zmzai-relay)
-- [`zmzai-agent`](https://github.com/Ulanxx/zmzai-agent)
+- [`muzhi`](https://github.com/zmzai-cloud/muzhi)
+- [`zmzai-auth`](https://github.com/zmzai-cloud/zmzai-auth)
+- [`zmzai-cloud`](https://github.com/zmzai-cloud/zmzai-cloud)
+- [`zmzai-relay`](https://github.com/zmzai-cloud/zmzai-relay)
+- [`zmzai-agent`](https://github.com/zmzai-cloud/zmzai-agent)
 
-Apache-2.0 · 牧之
+Apache-2.0 · 知末智云
