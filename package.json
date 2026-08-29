@@ -1,0 +1,51 @@
+{
+  "name": "@zmzai/contracts",
+  "version": "0.1.0",
+  "private": false,
+  "description": "zmzai 生态共享事件契约（单一来源）——usage.recorded 计量事件、span.closed 追踪 span、x-trace-id 生成与校验",
+  "license": "Apache-2.0",
+  "author": "知末智云 <mifindxuan@gmail.com>",
+  "homepage": "https://github.com/zmzai-cloud/zmzai-contracts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zmzai-cloud/zmzai-contracts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zmzai-cloud/zmzai-contracts/issues"
+  },
+  "keywords": [
+    "zmzai",
+    "contracts",
+    "events",
+    "usage",
+    "tracing",
+    "zod"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    }
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run typecheck && npm run test"
+  },
+  "peerDependencies": {
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "zod": "3.25.76",
+    "typescript": "5.9.3",
+    "@types/node": "22.20.1",
+    "vitest": "4.1.11"
+  },
+  "packageManager": "pnpm@10.34.5+sha512.a4ee05f2f73658255bd6a89859c065a45c28a57daefae2c893a168ee2b73168c37b91e83e57ea67654ad03f03031746430e8bce38e362e042605fb8abc80192e"
+}
