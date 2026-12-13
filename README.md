@@ -19,12 +19,12 @@
 ```json
 {
   "dependencies": {
-    "@zmzai/db": "github:zmzai-cloud/zmzai-db#main"
+    "@zmzai/db": "0.1.0"
   }
 }
 ```
 
-Next.js app 需要显式转译这个私有 TypeScript 包：
+Next.js app 需要显式转译这个TypeScript 包：
 
 ```ts
 const nextConfig = {
@@ -67,6 +67,6 @@ pnpm build
 - [`zmzai-auth`](https://github.com/zmzai-cloud/zmzai-auth)
 - [`zmzai-cloud`](https://github.com/zmzai-cloud/zmzai-cloud)
 - [`zmzai-relay`](https://github.com/zmzai-cloud/zmzai-relay)
-- [`zmzai-agent`](https://github.com/zmzai-cloud/zmzai-agent)
+- [`zmzai-workos`](https://github.com/zmzai-cloud/zmzai-workos)
 
 Apache-2.0 · 知末智云
