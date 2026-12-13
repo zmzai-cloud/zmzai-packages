@@ -1,0 +1,216 @@
+/*
+ * @zmzai/theme — Design Tokens
+ *
+ * Tailwind v4 @theme block. Import in your app's globals.css:
+ *   @import "tailwindcss";
+ *   @import "@zmzai/theme/tokens";
+ *   @import "@zmzai/theme/fonts";
+ *
+ * v0.7.0 「墨骨 Ink Frame」—— 结构色与语义色分离
+ *   · accent 从荧光绿改为墨黑，只承担 UI 结构（按钮 / 焦点 / 选中 / 硬线）
+ *   · 绿退为品牌色 + 语义色（成功 / 运行中），不再当万能强调色
+ *   · 中性灰阶统一色相 hue 265、彩度压到 0.008 以下，不再泛脏
+ *   · 补齐 elevation 阴影体系（此前包内一个 shadow token 都没有）
+ *
+ * 沿革：
+ *   v0.1.x    黑白 Monochrome
+ *   v0.2~0.5  暖纸 + 印章红
+ *   v0.6.x    纯白 + 荧光绿（accent 一色包打天下，装饰过载 → 观感 demo）
+ *   v0.8.x    纯白 + 墨黑结构 + 绿色语义
+ *   v0.8.3    品牌色全墨 Monochrome
+ *   v0.9.0    暖纸底 + Serif display——去单调
+ *   v0.9.1    印色路标撤回，命名定全词（现行）
+ *   v0.9.2    品红点睛色阶（墨底荧光）——spot 四层 + ink，仅深色载体
+ *   v0.9.3    底色纯白化——暖纸退役，卡片层次交给 surface 灰阶与边框
+ *   v0.9.4    PageHeader 统一组件——内页 text-2xl 内联图标、落地页 44px 墨底徽章
+ *   v0.9.5    PageHeader 支持 centered（居中 Hero）；Icon 支持 strokeWidth
+ *   v0.9.6    标题行补 min-w-0，truncate 在详情页长标题下才生效
+ */
+
+@theme {
+  /* ══════════════════════════════════════════════════════
+     1. Neutral — 中性灰阶
+     统一色相 hue 265（冷中性），彩度随明度轻微起伏但全部 ≤ 0.017。
+     v0.6 的 ink(30°) / ink-2(55°) / line(88°) / surface(90°) 四个色相
+     混用，是"说不出哪里怪"的根源。
+     ══════════════════════════════════════════════════════ */
+  --color-bg:          oklch(1 0 0);            /* 页面底，纯白（v0.9.3 用户定案去暖纸黄；层次靠 surface 灰阶与边框） */
+  --color-surface:     oklch(0.985 0.001 265);  /* 卡片 / 面板 */
+  --color-surface-2:   oklch(0.968 0.002 265);  /* 嵌套 / 表头 */
+  --color-surface-3:   oklch(0.94 0.003 265);   /* hover / 按下 */
+  --color-ink:         oklch(0.21 0.008 265);   /* 标题 / 正文 */
+  --color-ink-2:       oklch(0.442 0.017 265);  /* 次级文字 */
+  --color-ink-3:       oklch(0.617 0.014 265);  /* 辅助 / 占位 · 3.69:1 */
+  --color-line:        oklch(0.92 0.004 265);   /* 常规边框 */
+  --color-line-strong: oklch(0.87 0.005 265);   /* 强调边框 */
+  --color-rule:        oklch(0.21 0.008 265);   /* 硬分隔线 = ink */
+
+  /* ══════════════════════════════════════════════════════
+     2. Structure accent — 墨黑
+     只干结构的活：主按钮、焦点环、选中态、硬线、链接 hover。
+     高饱和彩色的活它不干——那正是 v0.6 显得 demo 的原因。
+     ══════════════════════════════════════════════════════ */
+  --color-accent:           oklch(0.21 0.008 265);
+  --color-accent-ink:       oklch(1 0 0);
+  --color-accent-strong:    oklch(0.09 0.004 265);
+  --color-accent-tint:      oklch(0.968 0.002 265);
+  --color-accent-readable:  var(--color-accent);        /* deprecated（v0.6 荧光绿遗迹），新代码直接用 accent */
+
+  /* ══════════════════════════════════════════════════════
+     3. Brand — 品牌资产专用（v0.8.3 起为全墨 Monochrome）
+     品牌色 = 墨黑。favicon 使用白底墨黑云朵，印章使用墨印。
+     只给品牌资产位，不承担交互语义，不进按钮、不进边框；
+     语义绿（live / success）是功能色，原样保留。
+     沿革：v0.6 荧光绿 → v0.8.1 草本绿 #1D7729 → v0.8.3 全墨。
+     ══════════════════════════════════════════════════════ */
+  --color-brand:      oklch(0.21 0.008 265);
+  --color-brand-tint: oklch(0.968 0.002 265);
+
+  /* ══════════════════════════════════════════════════════
+     4. Semantic — 语义色
+     只表达状态，不做装饰。每色配一档浅底 tint 用于 badge / 提示条。
+     全部经 WCAG 校验：文字用途 ≥ 4.5:1（白底）。
+     对照：v0.6 的荧光绿在白底只有 1.8:1，21 处 text-accent 全部不达标。
+     ══════════════════════════════════════════════════════ */
+  --color-live:          oklch(0.499 0.17 145);      /* 运行中 / 活跃 · 5.55:1 */
+  --color-live-tint:     oklch(0.955 0.045 145);     /* live 浅底（badge/提示条，与 success-tint 同构） */
+  --color-success:       oklch(0.499 0.13 145);      /* 成功 · 5.70:1 */
+  --color-success-tint:  oklch(0.955 0.035 145);
+  --color-warning:       oklch(0.499 0.12 75);       /* 告警 · 6.14:1 */
+  --color-warning-tint:  oklch(0.955 0.045 90);
+  --color-danger:        oklch(0.499 0.18 25);       /* 错误 · 6.62:1 */
+  --color-danger-tint:   oklch(0.955 0.03 25);
+
+  /* ══════════════════════════════════════════════════════
+     4.5 Spot — 品红点睛色阶（v0.9.2，墨底荧光）
+     单色相 H=350 四层。只在深色载体（ink #16181C / scorch #0E0F12）上
+     使用：暖纸底上主色仅 3.12:1、满彩 3.48:1，均不达标。
+     实底上的文字一律用 --color-spot-ink（= ink 墨黑）——
+     白字在满彩上只有 3.61:1、在主色上 2.06:1，全部不可读。
+     分工纪律：spot 讲"行动/事件"，语义色讲"好坏"，两者不得同框；
+     --color-spot-strong 每屏最多一次（唯一主 CTA 或单个图标）。
+     favicon 使用独立的品牌素材。
+     沿革：候选评估见 zmzai-spot-magenta-demo.html（OKLab ΔE 0.229，安全）。
+     ══════════════════════════════════════════════════════ */
+  --color-spot-strong: oklch(0.659 0.275 350);  /* #FF00A8 满彩点睛 · 墨底 4.92:1 · 仅图形与大字，小字勿用 */
+  --color-spot:        oklch(0.700 0.260 350);  /* #FF42BB 主色       · 墨底 5.71:1 · 正文/按钮/图表主线 */
+  --color-spot-soft:   oklch(0.780 0.150 350);  /* #FE8DC5 淡         · 墨底 8.32:1 · 边框/辅助线/次要文字 */
+  --color-spot-deep:   oklch(0.560 0.200 350);  /* #C32E85 深         · 墨底 3.43:1 · 色块底/对比线，禁承载文字 */
+  --color-spot-ink:    var(--color-ink);        /* spot 实底上的文字色，恒为墨黑 */
+
+  /* ══════════════════════════════════════════════════════
+     5. Dark surface — 仅代码块 / preview，不是全局 dark mode
+     ══════════════════════════════════════════════════════ */
+  --color-dark-bg:      oklch(0.17 0.006 265);
+  --color-dark-surface: oklch(0.23 0.007 265);
+  --color-dark-ink:     oklch(0.97 0.002 265);
+  --color-dark-line:    oklch(0.32 0.008 265);
+
+  /* ══════════════════════════════════════════════════════
+     6. Elevation — 阴影
+     v0.6 完全没有 shadow token，各站只能手写 oklch(... / 0.12) 硬编码。
+     统一用 ink 色做阴影基色，避免出现彩虹灰。
+     ══════════════════════════════════════════════════════ */
+  --shadow-xs: 0 1px 2px oklch(0.21 0.008 265 / 0.05);
+  --shadow-sm: 0 1px 3px oklch(0.21 0.008 265 / 0.06),
+               0 1px 2px oklch(0.21 0.008 265 / 0.04);
+  --shadow-md: 0 4px 12px -2px oklch(0.21 0.008 265 / 0.08),
+               0 2px 4px -2px oklch(0.21 0.008 265 / 0.05);
+  --shadow-lg: 0 12px 32px -8px oklch(0.21 0.008 265 / 0.12),
+               0 4px 8px -4px oklch(0.21 0.008 265 / 0.06);
+  --shadow-xl: 0 24px 56px -12px oklch(0.21 0.008 265 / 0.16);
+
+  /* ══════════════════════════════════════════════════════
+     7. Fonts
+     MiSans 主字体；fallback 全部为无衬线。
+     v0.6 把 Noto Serif SC 排在 sans 第二顺位——MiSans CDN 一挂整站
+     掉宋体。此处移除。
+     ══════════════════════════════════════════════════════ */
+  --font-sans: "MiSans", -apple-system, BlinkMacSystemFont, "PingFang SC",
+               "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Menlo", monospace;
+
+  /* ══════════════════════════════════════════════════════
+     8. Radius — 锐利但不寒酸
+     v0.6 的 2/2/4/6 太扁，大容器用 2px 像表格不成卡片。
+     ══════════════════════════════════════════════════════ */
+  --radius-xs:    2px;
+  --radius-sm:    3px;
+  --radius:       4px;
+  --radius-md:    4px;
+  --radius-lg:    6px;
+  --radius-xl:    8px;
+  --radius-2xl:   12px;
+  --radius-pill:  9999px;
+
+  /* ══════════════════════════════════════════════════════
+     9. Motion
+     ══════════════════════════════════════════════════════ */
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);  /* landing/各站用；v0.8.4 起由包提供 */
+  --ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ══════════════════════════════════════════════════════
+     10. Backward-compat aliases
+     v1 token 名 → v0.7 值，让既有 267 个 class 无需改动。
+     ══════════════════════════════════════════════════════ */
+  --color-paper:          var(--color-bg);            /* deprecated（v1 遗迹），新代码用 --color-bg */
+  --color-muted:          var(--color-ink-2);
+  --color-surface-strong: var(--color-surface-2);
+  --animate-dur-fast:     150ms;
+  --animate-dur-base:     250ms;
+  --animate-dur-slow:     500ms;
+  --radius-card:          var(--radius);
+  --radius-input:         var(--radius-sm);
+}
+
+:root {
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

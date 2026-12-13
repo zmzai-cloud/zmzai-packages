@@ -1,0 +1,429 @@
+/* @zmzai/theme — Landing kit
+   open-design.ai 风格落地页组件样式。
+   依赖消费端 @theme token：--color-paper、ink、ink-2、muted、line、accent、
+   accent-ink、surface、radius、ease-out、ease-out-expo、font-mono、font-serif。 */
+
+/* ── Capsule buttons（solid/outline 胶囊按钮） ── */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  background: transparent;
+  cursor: pointer;
+  transition: all 200ms var(--ease-out);
+}
+
+.btn-outline:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.btn-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-paper);
+  background: var(--color-ink);
+  cursor: pointer;
+  transition: all 200ms var(--ease-out);
+}
+
+.btn-solid:hover {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+/* Arrow slide on hover（按钮/链接内的 → 箭头位移） */
+.arrow-slide {
+  display: inline-block;
+  transition: transform var(--animate-dur-base, 250ms) var(--ease-out-expo);
+}
+
+.group:hover .arrow-slide,
+.landing-btn:hover .arrow-slide {
+  transform: translateX(4px);
+}
+
+/* ── Tab pills（胶囊标签栏） ── */
+.tab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: all 200ms var(--ease-out);
+}
+
+.tab-pill:hover {
+  border-color: var(--color-muted);
+  color: var(--color-ink);
+}
+
+.tab-pill.active {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+}
+
+/* ── Step sidebar（工作流步骤条） ── */
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: all 200ms var(--ease-out);
+  margin-bottom: 0.25rem;
+}
+
+.step-item:hover {
+  color: var(--color-ink);
+  background: var(--color-surface);
+}
+
+.step-item.active {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.step-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  width: 1.5rem;
+  text-align: center;
+}
+
+/* ── Product card（产品卡片，hover 上浮） ── */
+.product-card {
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  transition: transform 300ms var(--ease-out-expo),
+              box-shadow 300ms var(--ease-out-expo),
+              border-color 300ms var(--ease-out);
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-muted);
+}
+
+/* ── Stat value（大字统计数字） ── */
+.stat-value {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* Count-up number */
+.count-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── FAQ accordion ── */
+.faq-item {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 1.25rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: var(--color-ink);
+  transition: color 200ms var(--ease-out);
+}
+
+.faq-question:hover {
+  color: var(--color-accent);
+}
+
+.faq-icon {
+  font-size: 1.25rem;
+  transition: transform 300ms var(--ease-out);
+  color: var(--color-muted);
+}
+
+.faq-item.open .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 400ms var(--ease-out-expo),
+              padding 400ms var(--ease-out-expo);
+}
+
+.faq-item.open .faq-answer {
+  max-height: 200px;
+  padding-bottom: 1.25rem;
+}
+
+/* ── Workflow screenshot frame ── */
+.workflow-frame {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  position: relative;
+}
+
+.workflow-frame-inner {
+  background: var(--color-surface);
+  padding: 1.5rem;
+}
+
+/* Step badge — floats over workflow frame */
+.step-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ── Pipeline breadcrumb（想法 → relay → … → 交付） ── */
+.pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pipeline-node {
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-line);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  background: var(--color-paper);
+  transition: all 200ms var(--ease-out);
+  white-space: nowrap;
+}
+
+.pipeline-node.current {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-weight: 600;
+}
+
+.pipeline-arrow {
+  color: var(--color-line);
+  font-size: 0.75rem;
+  user-select: none;
+}
+
+/* ── Narrative paragraph（行高 2 的叙事段落，b 关键词加深） ── */
+.narrative {
+  font-size: 1.0625rem;
+  line-height: 2;
+  color: var(--color-ink-2);
+}
+
+.narrative b {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+/* ── Why feature cards（dark 变体：一暗多亮） ── */
+.why-card {
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform 300ms var(--ease-out-expo),
+              border-color 300ms var(--ease-out);
+}
+
+.why-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-muted);
+}
+
+.why-card.dark {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+}
+
+.why-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent);
+}
+
+.why-card.dark .why-card-icon {
+  border-color: color-mix(in oklab, var(--color-bg) 20%, transparent);
+}
+
+/* ── Integration chips ── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-ink-2);
+  background: var(--color-paper);
+  transition: all 200ms var(--ease-out);
+}
+
+.chip:hover {
+  border-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  flex-shrink: 0;
+}
+
+/* ── Checklist — 绿色勾选行 ── */
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--color-line);
+  font-size: 0.9375rem;
+}
+
+.check-row:last-child {
+  border-bottom: none;
+}
+
+.check-mark {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+/* ── Status badge（live 脉冲 / building 流光 / planned 虚线） ──
+   注意：.status-pulse 不能写 position —— 无 layer CSS 会覆盖 Tailwind
+   utilities 的 absolute inset-0，把脉冲层压成椭圆。定位由组件 className 提供。 */
+.status-pulse::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  animation: landingStatusPulse 2s ease-out infinite;
+}
+
+@keyframes landingStatusPulse {
+  0% { opacity: 0.5; transform: scale(0.8); }
+  100% { opacity: 0; transform: scale(2.2); }
+}
+
+.status-progress {
+  overflow: hidden;
+  border-radius: 9999px;
+}
+
+.status-progress::after {
+  content: "";
+  display: block;
+  height: 100%;
+  width: 40%;
+  background: currentColor;
+  opacity: 0.5;
+  animation: landingStatusProgress 1.8s ease-in-out infinite;
+}
+
+@keyframes landingStatusProgress {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(380%); }
+}
+
+.status-dashed {
+  border: 1.5px dashed currentColor;
+  border-radius: 50%;
+}
+
+/* ── Floating pill nav — 顶部全宽吸顶，滚动后收缩为浮动胶囊 ── */
+.nav-shell {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  transition: padding 300ms var(--ease-out);
+}
+
+.nav-shell .site-nav {
+  transition: border-radius 300ms var(--ease-out),
+              box-shadow 300ms var(--ease-out),
+              border-color 300ms var(--ease-out);
+}
+
+.nav-shell.floating {
+  padding: 10px 12px;
+}
+
+.nav-shell.floating .site-nav {
+  border-radius: var(--radius-pill);
+  border-color: transparent;
+  box-shadow: var(--shadow-lg);
+}
