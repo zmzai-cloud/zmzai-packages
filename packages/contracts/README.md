@@ -20,7 +20,7 @@ import {
 } from "@zmzai/contracts";
 ```
 
-各站在埋点 helper（`lib/telemetry.ts`）里用 schema 校验后推送到 `zmzai-billing` 的 `POST /api/v1/ingest`。
+各站可在埋点 helper 中使用 schema 校验事件，具体上报地址由服务配置决定。
 
 ## 金额单位
 
@@ -34,7 +34,10 @@ pnpm typecheck
 pnpm test
 ```
 
-## 发布
+## 安装和发布
 
-升 `package.json` version → git 提交（工作区需干净）→ `pnpm publish`。
-注意：npm 上删除过的版本号不可重用，403 时用 `npm view @zmzai/contracts time --json` 核对。
+```bash
+pnpm add '@zmzai/contracts@github:zmzai-cloud/zmzai-packages#contracts-v0.1.0'
+```
+
+发布方法见[共享包仓库](https://github.com/zmzai-cloud/zmzai-packages#独立发布)。每个标签对应一个可独立安装的包。

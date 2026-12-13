@@ -6,13 +6,14 @@
   "description": "zmzai 全品牌设计系统 — Radix UI + framer-motion + Tailwind v4 + MiSans",
   "license": "Apache-2.0",
   "author": "知末智云 <mifindxuan@gmail.com>",
-  "homepage": "https://github.com/zmzai-cloud/zmzai-theme",
+  "homepage": "https://github.com/zmzai-cloud/zmzai-packages/tree/main/packages/theme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/zmzai-cloud/zmzai-theme.git"
+    "url": "git+https://github.com/zmzai-cloud/zmzai-packages.git",
+    "directory": "packages/theme"
   },
   "bugs": {
-    "url": "https://github.com/zmzai-cloud/zmzai-theme/issues"
+    "url": "https://github.com/zmzai-cloud/zmzai-packages/issues"
   },
   "keywords": [
     "zmzai",
@@ -105,6 +106,5 @@
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
     "tailwind-merge": "^2.5.0"
-  },
-  "packageManager": "pnpm@10.34.5+sha512.a4ee05f2f73658255bd6a89859c065a45c28a57daefae2c893a168ee2b73168c37b91e83e57ea67654ad03f03031746430e8bce38e362e042605fb8abc80192e"
+  }
 }
