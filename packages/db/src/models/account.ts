@@ -11,7 +11,7 @@ import mongoose, {
  * 一个用户可绑定多个 provider（如 github + google），
  * 同一 provider 下 providerAccountId 唯一。
  *
- * 仅 zmzai-auth（SSO 中心）读写；muzhi / relay 不感知本集合。
+ * 仅 zmzai-auth（SSO 中心）读写；Blog / relay 不感知本集合。
  */
 export interface AccountRecord {
   userId: Types.ObjectId;

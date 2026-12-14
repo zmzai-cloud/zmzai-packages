@@ -2,7 +2,7 @@
   "name": "@zmzai/db",
   "version": "0.1.1",
   "private": false,
-  "description": "zmzai cloud 共享 Mongoose 模型与认证原语——muzhi / zmzai-auth / zmzai-relay 复用，schema 单一来源",
+  "description": "zmzai cloud 共享 Mongoose 模型与认证原语——Blog / zmzai-auth / zmzai-relay 复用，schema 单一来源",
   "license": "Apache-2.0",
   "author": "知末智云 <mifindxuan@gmail.com>",
   "homepage": "https://github.com/zmzai-cloud/zmzai-packages/tree/main/packages/db",

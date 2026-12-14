@@ -56,7 +56,7 @@ import { Button, Card, Logo, Wordmark } from "@zmzai/theme";
 
 | Site | accent |
 |------|--------|
-| cloud / muzhi / auth / agent | `#000000` (default) |
+| cloud / Blog / auth / agent | `#000000` (default) |
 | relay | `#2563EB` blue |
 | sandbox | `#7C3AED` violet |
 | workos | `#059669` emerald |

@@ -20,7 +20,8 @@ export const Z_EVENT_SERVICES = [
   "auth",
   "hub",
   "workos",
-  "muzhi",
+  "blog",
+  "muzhi", // 兼容历史事件
   "billing",
   "status",
 ] as const;

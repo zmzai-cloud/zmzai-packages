@@ -11,15 +11,15 @@ export type UserRole = (typeof userRoles)[number];
 /**
  * 用户状态。
  *
- * 统一以 muzhi canonical 为准：`active` / `disabled`。
+ * 统一以 Blog canonical 为准：`active` / `disabled`。
  * （此前 zmzai-auth / zmzai-relay 镜像里误写为 `active`/`suspended`，
- *  但它们只读不写 status，不会产生 `suspended` 脏数据；统一为 `disabled` 与 muzhi 对齐。）
+ *  但它们只读不写 status，不会产生 `suspended` 脏数据；统一为 `disabled` 与 Blog 对齐。）
  */
 export const userStatuses = ["active", "disabled"] as const;
 export type UserStatus = (typeof userStatuses)[number];
 
 /**
- * users 集合记录。muzhi / zmzai-auth / zmzai-relay 三服务共享同一 MongoDB
+ * users 集合记录。Blog / zmzai-auth / zmzai-relay 三服务共享同一 MongoDB
  * `users` 集合，schema 必须一致（`strict: "throw"`）。
  */
 export interface UserRecord {

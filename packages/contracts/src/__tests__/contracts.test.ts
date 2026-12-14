@@ -24,6 +24,10 @@ describe("ZEventBaseSchema", () => {
     expect(r.success).toBe(true);
   });
 
+  it.each(["blog", "muzhi"])("接受新旧博客服务名 %s", (service) => {
+    expect(ZEventBaseSchema.safeParse({ ...baseEvent, service }).success).toBe(true);
+  });
+
   it("拒绝未知 service", () => {
     const r = ZEventBaseSchema.safeParse({ ...baseEvent, service: "nope" });
     expect(r.success).toBe(false);
@@ -72,7 +76,7 @@ describe("UsageRecordedPayloadSchema", () => {
   });
 
   it("拒绝未知 product / metric", () => {
-    expect(UsageRecordedPayloadSchema.safeParse({ ...good, product: "muzhi" }).success).toBe(false);
+    expect(UsageRecordedPayloadSchema.safeParse({ ...good, product: "blog" }).success).toBe(false);
     expect(UsageRecordedPayloadSchema.safeParse({ ...good, metric: "gpu-hours" }).success).toBe(false);
   });
 });

@@ -69,7 +69,7 @@ pnpm build
 
 ## 已接入服务
 
-- [`muzhi`](https://github.com/Ulanxx/muzhi)
+- [`blog`](https://github.com/Ulanxx/blog)
 - [`zmzai-auth`](https://github.com/zmzai-cloud/zmzai-auth)
 - [`zmzai-cloud`](https://github.com/zmzai-cloud/zmzai-cloud)
 - [`zmzai-relay`](https://github.com/zmzai-cloud/zmzai-relay)
