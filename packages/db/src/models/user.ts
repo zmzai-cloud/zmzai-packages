@@ -1,6 +1,4 @@
-import {
-  model,
-  models,
+import mongoose, {
   Schema,
   type HydratedDocument,
   type Model,
@@ -68,5 +66,5 @@ const userSchema = new Schema<UserRecord>(
 userSchema.index({ email: 1 }, { unique: true });
 
 export const UserModel =
-  (models.User as Model<UserRecord> | undefined) ??
-  model<UserRecord>("User", userSchema);
+  (mongoose.models.User as Model<UserRecord> | undefined) ??
+  mongoose.model<UserRecord>("User", userSchema);

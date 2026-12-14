@@ -4,7 +4,7 @@
 
 | 包 | 用途 | 获取方式 |
 | --- | --- | --- |
-| [@zmzai/db](packages/db) | Mongoose 用户、账号和会话模型，认证工具 | npm |
+| [@zmzai/db](packages/db) | Mongoose 用户、账号和会话模型，认证工具 | npm 或 Git 标签 |
 | [@zmzai/contracts](packages/contracts) | 计量事件、追踪事件和 trace ID | Git 标签 |
 | [@zmzai/theme](packages/theme) | 品牌资源、设计令牌和可选 React 组件 | npm |
 
@@ -17,28 +17,29 @@ pnpm check
 pnpm --filter @zmzai/theme playground
 ```
 
-`pnpm check` 包含类型检查、契约测试、颜色检查、发布文件和导出路径检查，以及各包自己的构建命令。单独运行契约测试可用 `pnpm --filter @zmzai/contracts test`。
+`pnpm check` 包含类型检查、DB 模块加载测试、契约测试、颜色检查、发布文件和导出路径检查，以及各包自己的构建命令。单独运行契约测试可用 `pnpm --filter @zmzai/contracts test`。
 
 ## 独立发布
 
 只更新发生变更的包的 version。在根目录同步锁文件、运行检查并提交，确认 main 的 CI 通过。CI 不自动发布。
 
-DB 和 Theme 通过 npm 发布。以 DB 为例，在有发布权限的环境中执行以下命令。npm 已发布的版本号不可复用。
+DB 和 Theme 支持通过 npm 发布。以 DB 为例，在有发布权限的环境中执行以下命令。npm 已发布的版本号不可复用。
 
 ```sh
 pnpm --filter @zmzai/db publish --access public --dry-run
 pnpm --filter @zmzai/db publish --access public
 ```
 
-Contracts 使用仅包含该子目录的独立 Git 标签，供消费方直接安装。每次从已验证的 main 创建新标签，保留已发布的标签和对应的提交。
+DB 和 Contracts 也可使用只包含各自子目录的 Git 标签。DB 的 `db-v0.1.1` 提供 tsx 脚本的加载修复，未发布到 npm。每次从已验证的 main 创建新标签，保留已发布的标签和对应的提交。
 
 ```sh
 set -e
-version=$(node -p "require('./packages/contracts/package.json').version")
-tag="contracts-v$version"
-commit=$(git subtree split --prefix=packages/contracts HEAD)
-test "$(git rev-parse "$commit^{tree}")" = "$(git rev-parse HEAD:packages/contracts)"
-git tag -a "$tag" "$commit" -m "发布 @zmzai/contracts $version，来源 $(git rev-parse HEAD)"
+pkg=contracts # 也可选 db
+version=$(node -p "require('./packages/$pkg/package.json').version")
+tag="$pkg-v$version"
+commit=$(git subtree split --prefix="packages/$pkg" HEAD)
+test "$(git rev-parse "$commit^{tree}")" = "$(git rev-parse "HEAD:packages/$pkg")"
+git tag -a "$tag" "$commit" -m "发布 @zmzai/$pkg $version，来源 $(git rev-parse HEAD)"
 git push origin "refs/tags/$tag"
 ```
 
