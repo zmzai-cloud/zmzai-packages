@@ -24,7 +24,13 @@
 }
 ```
 
-Next.js app 需要显式转译这个TypeScript 包：
+使用 tsx 执行 CommonJS 脚本的项目可通过 Git 标签安装兼容版。0.1.1 同时支持 `import` 与 `require` 条件，运行时仍需能够转译 TypeScript。
+
+```sh
+pnpm add '@zmzai/db@https://codeload.github.com/zmzai-cloud/zmzai-packages/tar.gz/refs/tags/db-v0.1.1'
+```
+
+Next.js app 需要显式转译这个 TypeScript 包：
 
 ```ts
 const nextConfig = {

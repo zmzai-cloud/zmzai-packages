@@ -1,6 +1,4 @@
-import {
-  model,
-  models,
+import mongoose, {
   Schema,
   type HydratedDocument,
   type Model,
@@ -61,5 +59,5 @@ accountSchema.index(
 accountSchema.index({ userId: 1, provider: 1 });
 
 export const AccountModel =
-  (models.Account as Model<AccountRecord> | undefined) ??
-  model<AccountRecord>("Account", accountSchema);
+  (mongoose.models.Account as Model<AccountRecord> | undefined) ??
+  mongoose.model<AccountRecord>("Account", accountSchema);

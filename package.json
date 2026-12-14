@@ -1,6 +1,6 @@
 {
   "name": "@zmzai/db",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": false,
   "description": "zmzai cloud 共享 Mongoose 模型与认证原语——muzhi / zmzai-auth / zmzai-relay 复用，schema 单一来源",
   "license": "Apache-2.0",
@@ -31,23 +31,28 @@
   "exports": {
     ".": {
       "types": "./src/index.ts",
-      "import": "./src/index.ts"
+      "import": "./src/index.ts",
+      "require": "./src/index.ts"
     },
     "./models/user": {
       "types": "./src/models/user.ts",
-      "import": "./src/models/user.ts"
+      "import": "./src/models/user.ts",
+      "require": "./src/models/user.ts"
     },
     "./models/session": {
       "types": "./src/models/session.ts",
-      "import": "./src/models/session.ts"
+      "import": "./src/models/session.ts",
+      "require": "./src/models/session.ts"
     },
     "./models/account": {
       "types": "./src/models/account.ts",
-      "import": "./src/models/account.ts"
+      "import": "./src/models/account.ts",
+      "require": "./src/models/account.ts"
     },
     "./auth/token": {
       "types": "./src/auth/token.ts",
-      "import": "./src/auth/token.ts"
+      "import": "./src/auth/token.ts",
+      "require": "./src/auth/token.ts"
     }
   },
   "files": [
@@ -58,14 +63,16 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "prepublishOnly": "npm run typecheck"
+    "prepublishOnly": "npm run typecheck",
+    "test": "node --import tsx --test tests/exports.test.mjs"
   },
   "peerDependencies": {
     "mongoose": "^8.24.0"
   },
   "devDependencies": {
+    "@types/node": "22.20.1",
     "mongoose": "8.24.1",
-    "typescript": "5.9.3",
-    "@types/node": "22.20.1"
+    "tsx": "4.23.1",
+    "typescript": "5.9.3"
   }
 }

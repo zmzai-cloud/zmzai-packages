@@ -1,4 +1,4 @@
-import { model, models, Schema, type Model, type Types } from "mongoose";
+import mongoose, { Schema, type Model, type Types } from "mongoose";
 
 /**
  * sessions 集合记录。三服务共享同一 MongoDB `sessions` 集合，
@@ -31,5 +31,5 @@ const sessionSchema = new Schema<SessionRecord>(
 sessionSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
 export const SessionModel =
-  (models.Session as Model<SessionRecord> | undefined) ??
-  model<SessionRecord>("Session", sessionSchema);
+  (mongoose.models.Session as Model<SessionRecord> | undefined) ??
+  mongoose.model<SessionRecord>("Session", sessionSchema);
