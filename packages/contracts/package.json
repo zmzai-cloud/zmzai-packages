@@ -4,7 +4,7 @@
   "private": false,
   "description": "zmzai 生态共享事件契约（单一来源）——usage.recorded 计量事件、span.closed 追踪 span、x-trace-id 生成与校验",
   "license": "Apache-2.0",
-  "author": "知末智云 <mifindxuan@gmail.com>",
+  "author": "ZMZAI <mifindxuan@gmail.com>",
   "homepage": "https://github.com/zmzai-cloud/zmzai-packages/tree/main/packages/contracts",
   "repository": {
     "type": "git",

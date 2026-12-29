@@ -5,7 +5,7 @@
   "type": "module",
   "description": "zmzai 全品牌设计系统 — Radix UI + framer-motion + Tailwind v4 + MiSans",
   "license": "Apache-2.0",
-  "author": "知末智云 <mifindxuan@gmail.com>",
+  "author": "ZMZAI <mifindxuan@gmail.com>",
   "homepage": "https://github.com/zmzai-cloud/zmzai-packages/tree/main/packages/theme",
   "repository": {
     "type": "git",

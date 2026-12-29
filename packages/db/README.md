@@ -75,4 +75,4 @@ pnpm build
 - [`zmzai-relay`](https://github.com/zmzai-cloud/zmzai-relay)
 - [`zmzai-workos`](https://github.com/zmzai-cloud/zmzai-workos)
 
-Apache-2.0 · 知末智云
+Apache-2.0 · ZMZAI
