@@ -19,6 +19,24 @@ pnpm --filter @zmzai/theme playground
 
 `pnpm check` 包含类型检查、DB 模块加载测试、契约测试、颜色检查、发布文件和导出路径检查，以及各包自己的构建命令。单独运行契约测试可用 `pnpm --filter @zmzai/contracts test`。
 
+## DB 消费方兼容与回退
+
+`Relay 锁定的 0.1.0` → `当前 DB 的 npm pack 产物` → `恢复原清单和锁文件，重新安装 0.1.0`
+
+在仓库根目录运行以下离线检查。最后一项依赖本机 pnpm 缓存中的历史版本，单独运行，不纳入默认 CI。
+
+```sh
+pnpm --filter @zmzai/db test
+node scripts/check-packs.mjs
+node packages/db/tests/relay-consumer.mjs
+```
+
+[最小示例](packages/db/tests/relay) 取自 `zmzai-relay@2144304` 的 `app/api/admin/users/search/route.ts` 和对应清单、锁文件。保留 `@zmzai/db` 的声明范围 `^0.1.0`、锁定版本 `0.1.0`、`mongoose@8.24.1` 及所需的依赖和完整性校验值。复跑无需消费者仓库。缺少缓存时检查会失败，按 pnpm 报出的包名和版本补齐缓存后重跑。
+
+脚本在系统临时目录中依次安装三个阶段的依赖，通过包根导入 `UserModel` 和 `AccountModel`，检查 `lean()` 结果类型和查询涉及的 schema 字段。回退前移除临时安装目录和候选包，成对恢复 `package.json` 与 `pnpm-lock.yaml`，用 `--offline --frozen-lockfile` 重装并核对文件内容和版本。
+
+Relay 通过 Next.js 的 `transpilePackages` 转译 DB。示例复用仓内 tsx 依赖的 esbuild 做最小转译，不运行 Next.js 或连接数据库。旧版 `0.1.0` 在 Node.js 22 下直接用 `node --import tsx` 加载会因 Mongoose 的 `models` 命名导出失败，依赖这种加载方式的脚本不能据此回退到该版本。
+
 ## 独立发布
 
 只更新发生变更的包的 version。在根目录同步锁文件、运行检查并提交，确认 main 的 CI 通过。CI 不自动发布。
